@@ -406,7 +406,8 @@ h3.titulo-centro {
 }
 
 .formulario input,
-.formulario textarea {
+.formulario textarea,
+.formulario select {
   font-family: inherit;
   font-size: 1rem;
   padding: 12px;
@@ -416,9 +417,35 @@ h3.titulo-centro {
 }
 
 .formulario input:focus,
-.formulario textarea:focus {
+.formulario textarea:focus,
+.formulario select:focus {
   outline: none;
   border-color: var(--folha);
+}
+
+.calculadora, .formulario-voluntario {
+  max-width: 620px;
+  margin: 0 auto 50px;
+}
+
+.mensagem:empty { display: none; }
+.mensagem.erro { color: #a51d2d; }
+.mensagem.sucesso { color: #216b44; }
+
+.localizacao {
+  margin-top: 45px;
+}
+
+.localizacao h3 {
+  margin-bottom: 10px;
+}
+
+#mapa {
+  height: 360px;
+  margin-top: 18px;
+  border-radius: 20px;
+  position: relative;
+  z-index: 0;
 }
 
 .formulario .botao {

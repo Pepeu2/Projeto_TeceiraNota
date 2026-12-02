@@ -6,6 +6,7 @@
   <meta name="description" content="Guardiões da Fauna: ONG dedicada à preservação dos animais brasileiros em risco de extinção.">
   <title>Guardiões da Fauna | Preservação de animais em risco de extinção</title>
   <link rel="icon" type="image/png" href="imagens/logo.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,6 +22,7 @@
         <li><a href="#sobre">Sobre Nós</a></li>
         <li><a href="#projetos">Nossos Projetos</a></li>
         <li><a href="#doar">Como Doar</a></li>
+        <li><a href="#voluntario">Voluntariado</a></li>
         <li><a href="#contato">Contato</a></li>
       </ul>
     </nav>
@@ -158,15 +160,50 @@
         <article class="doacao">
           <h3>Seja voluntário</h3>
           <p>Participe de plantios, mutirões de limpeza e ações nas escolas. Basta ter vontade.</p>
-          <p class="destaque">Fale com a gente</p>
+          <p class="destaque"><a href="#voluntario">Faça seu cadastro</a></p>
         </article>
       </div>
+
+      <form class="formulario calculadora" id="calculadora" novalidate>
+        <h3>Calculadora de doações</h3>
+        <p>Consulte o valor aproximado da sua contribuição em outra moeda.</p>
+        <label for="valor-doacao">Valor em reais (R$)</label>
+        <input id="valor-doacao" type="number" min="0.01" step="0.01" placeholder="Ex.: 25,00" required>
+        <label for="moeda">Converter para</label>
+        <select id="moeda"><option value="USD">Dólar americano (USD)</option><option value="EUR">Euro (EUR)</option></select>
+        <button class="botao botao-verde" type="submit">Converter</button>
+        <p id="resultado-conversao" class="mensagem" role="status" aria-live="polite"></p>
+        <small>Valor de referência; a conversão não realiza uma doação.</small>
+      </form>
 
       <ol class="passos">
         <li>Escolha como quer ajudar.</li>
         <li>Faça sua doação ou envie seu cadastro de voluntário.</li>
         <li>Receba por e-mail o relatório de como sua ajuda foi usada.</li>
       </ol>
+    </section>
+
+    <section class="secao secao-clara" id="voluntario">
+      <h2 class="titulo-centro">Seja um Voluntário</h2>
+      <p class="subtitulo">Conte um pouco sobre você e como gostaria de ajudar.</p>
+      <form class="formulario formulario-voluntario" id="form-voluntario" novalidate>
+        <label for="vol-nome">Nome completo *</label>
+        <input id="vol-nome" name="nome" autocomplete="name" required>
+        <label for="vol-email">E-mail *</label>
+        <input id="vol-email" name="email" type="email" autocomplete="email" required>
+        <label for="vol-telefone">Telefone *</label>
+        <input id="vol-telefone" name="telefone" type="tel" autocomplete="tel" required>
+        <label for="vol-cep">CEP *</label>
+        <input id="vol-cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="status-cep" required>
+        <p id="status-cep" class="mensagem" role="status" aria-live="polite"></p>
+        <label for="vol-endereco">Endereço, incluindo número *</label>
+        <input id="vol-endereco" name="endereco" autocomplete="street-address" required>
+        <label for="vol-mensagem">Por que deseja ser voluntário? *</label>
+        <textarea id="vol-mensagem" name="mensagem" rows="5" required></textarea>
+        <button class="botao botao-verde" type="submit">Validar cadastro</button>
+        <p id="status-voluntario" class="mensagem" role="status" aria-live="polite"></p>
+        <small>Esta é uma demonstração: os dados não são enviados nem armazenados.</small>
+      </form>
     </section>
 
     <section class="secao secao-clara" id="contato">
@@ -191,9 +228,15 @@
           <h3>Fale com a gente</h3>
           <p>contato@guardioesdafauna.org</p>
           <p>(83) 4000-1234</p>
-          <p>Rua da Mata Viva, 120<br>Cajazeiras, Paraíba</p>
+          <p>Rua José Gomes<br>Carrapateira, Paraíba</p>
           <p>Segunda a sexta, das 8h às 17h</p>
         </address>
+      </div>
+      <div class="localizacao">
+        <h3>Onde estamos</h3>
+        <p>Rua José Gomes, Carrapateira, Paraíba. O marcador indica um ponto de referência na rua para este projeto fictício.</p>
+        <div id="mapa" aria-label="Mapa interativo da Rua José Gomes em Carrapateira, Paraíba"></div>
+        <p id="status-mapa" class="mensagem" role="status" aria-live="polite">Carregando mapa...</p>
       </div>
     </section>
 
@@ -204,5 +247,7 @@
     <p>Preservar é um ato de amor pela vida.</p>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
